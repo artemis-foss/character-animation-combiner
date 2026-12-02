@@ -54,6 +54,9 @@ ehthumbs.db
 Desktop.ini
 $RECYCLE.BIN/
 
+# ai-generated markdown
+/files
+
 # temp
 .tmp
 .temp
