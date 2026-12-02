@@ -166,9 +166,6 @@ importers:
 
   .:
     dependencies:
-      materialize-css:
-        specifier: ^1.0.0
-        version: 1.0.0
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -906,9 +903,6 @@ packages:
   make-dir@3.1.0:
     resolution: {integrity: sha512-g3FeP20LNwhALb/6Cz6Dd4F2ngze0jz7tbzrD2wAV+o9FeNHe4rL+yK2md0J/fiSf1sa1ADhXqi5+oVwOM/eGw==}
     engines: {node: '>=8'}
-
-  materialize-css@1.0.0:
-    resolution: {integrity: sha512-4/oecXl8y/1i8RDZvyvwAICyqwNoKU4or5uf8uoAd74k76KzZ0Llym4zhJ5lLNUskcqjO0AuMcvNyDkpz8Z6zw==}
 
   merge2@1.4.1:
     resolution: {integrity: sha512-8q7VEgMJW4J8tcfVPy8g09NcQwZdbwFEqhe/WZkoIzjn/3TGDwtOCYtXGxA3O8tPzpczCCDgv+P2P5y00ZJOOg==}
@@ -1808,8 +1802,6 @@ snapshots:
   make-dir@3.1.0:
     dependencies:
       semver: 6.3.2
-
-  materialize-css@1.0.0: {}
 
   merge2@1.4.1: {}
 

@@ -1,19 +1,34 @@
 const UploadButton = ({ onUpload, multiple, accept }) => {
+  const fileName = (event) => {
+    const files = event.target.files;
+    if (!files?.length) return "";
+    return files.length === 1
+      ? files[0].name
+      : `${files.length} files selected`;
+  };
+
+  const showName = (event) => {
+    const label = event.currentTarget
+      .closest(".upload")
+      ?.querySelector(".upload__file");
+    if (label) label.textContent = fileName(event);
+  };
+
   return (
-    <div className="file-field input-field ">
-      <div className="btn">
-        <span>Upload File</span>
-        <input
-          type="file"
-          onChange={onUpload}
-          multiple={multiple}
-          accept={accept}
-        />
-      </div>
-      <div className="file-path-wrapper">
-        <input className="file-path validate" type="text" />
-      </div>
-    </div>
+    <label className="upload">
+      <span className="upload__button">Upload File</span>
+      <input
+        className="upload__input"
+        type="file"
+        onChange={(event) => {
+          showName(event);
+          onUpload(event);
+        }}
+        multiple={multiple}
+        accept={accept}
+      />
+      <span className="upload__file" aria-live="polite"></span>
+    </label>
   );
 };
 

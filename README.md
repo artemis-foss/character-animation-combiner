@@ -44,4 +44,7 @@ BASE_PATH=/ pnpm build
 - [React 19](https://react.dev)
 - [Vite 8](https://vite.dev)
 - [three.js](https://threejs.org)
-- [Materialize CSS](https://materializecss.com) (styles only)
+
+Styling is plain CSS in `src/styles/ui.css`. There is no CSS framework. The
+layout is a single grid with breakpoints at 641px and 1025px, so the panels
+stack on phones, pair up on tablets, and sit three across on desktop.

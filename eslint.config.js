@@ -3,7 +3,17 @@ import globals from "globals";
 import reactHooks from "eslint-plugin-react-hooks";
 
 export default [
-  { ignores: ["dist", "node_modules", ".git", "**/*.glb"] },
+  {
+    ignores: [
+      "dist",
+      "node_modules",
+      ".git",
+      "**/*.glb",
+      // headless test scripts and throwaway browser profiles
+      "*.mjs",
+      ".chrome-*",
+    ],
+  },
   js.configs.recommended,
   {
     files: ["src/**/*.{js,jsx}"],

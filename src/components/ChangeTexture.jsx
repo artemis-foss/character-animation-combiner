@@ -50,23 +50,31 @@ const ChangeTexture = () => {
   };
 
   return (
-    <ul className="collection with-header" style={{ marginTop: "25px" }}>
-      <li className="collection-header grey darken-4 white-text">
-        <h5>Change Texture</h5>
-        <p>(.png / .jpg)</p>
+    <section className="block">
+      <div className="block__head">
+        <h2 className="block__title">Change Texture</h2>
+        <p className="block__hint">.png / .jpg</p>
+      </div>
+      <div className="block__body">
         <UploadButton onUpload={onTextureUpload} accept=".png,.jpg" />
         {texture && (
-          <button className="btn red" onClick={() => setTexture(null)}>
+          <button
+            className="btn btn--danger btn--block"
+            onClick={() => setTexture(null)}
+          >
             Delete current texture
           </button>
         )}
         {defaultTexture && texture !== defaultTexture && (
-          <button className="btn" onClick={() => setTexture(defaultTexture)}>
+          <button
+            className="btn btn--block"
+            onClick={() => setTexture(defaultTexture)}
+          >
             Default Texture
           </button>
         )}
-      </li>
-    </ul>
+      </div>
+    </section>
   );
 };
 

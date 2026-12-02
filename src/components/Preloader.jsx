@@ -1,18 +1,16 @@
-const Preloader = ({ loading }) =>
+const Preloader = ({ loading, progress }) =>
   loading && (
-    <div className="preloader-box">
-      <div className="preloader-wrapper big active">
-        <div className="spinner-layer spinner-blue-only">
-          <div className="circle-clipper left">
-            <div className="circle"></div>
-          </div>
-          <div className="gap-patch">
-            <div className="circle"></div>
-          </div>
-          <div className="circle-clipper right">
-            <div className="circle"></div>
-          </div>
+    <div className="preloader" role="status" aria-live="polite">
+      <div className="preloader__box">
+        <div className="preloader__bar">
+          <div
+            className="preloader__fill"
+            style={progress === null ? undefined : { width: `${progress}%` }}
+          />
         </div>
+        <p className="preloader__label">
+          {progress === null ? "Loading model" : `Loading model ${progress}%`}
+        </p>
       </div>
     </div>
   );

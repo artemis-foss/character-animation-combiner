@@ -8,7 +8,8 @@ const EXPORT_ERROR =
 const Export = () => {
   const {
     state: { mainModel, animations },
-    toggleLoading,
+    setLoading,
+    setError,
   } = useContext(ModalContext);
 
   const save = (blob, filename) => {
@@ -20,7 +21,7 @@ const Export = () => {
     link.click();
     link.remove();
     URL.revokeObjectURL(link.href);
-    toggleLoading();
+    setLoading(false);
   };
 
   const saveString = (text, filename) => {
@@ -32,7 +33,7 @@ const Export = () => {
   };
 
   const runExport = (binary) => {
-    toggleLoading();
+    setLoading(true);
     const exporter = new GLTFExporter();
     const filename = `cac-${Date.now()}.${binary ? "glb" : "gltf"}`;
 
@@ -47,35 +48,27 @@ const Export = () => {
       },
       (error) => {
         console.error(error);
-        toggleLoading();
-        alert(EXPORT_ERROR);
+        setLoading(false);
+        setError(EXPORT_ERROR);
       },
       { trs: true, binary, animations }
     );
   };
 
   return (
-    <div style={{ height: 100 }}>
-      <h4 className="white-text">Export</h4>
-
-      <div className="row">
-        <button
-          style={{ margin: "0 auto" }}
-          className="waves-effect waves-light btn-large indigo accent-4 col m12 l6"
-          onClick={() => runExport(false)}
-        >
+    <section className="block">
+      <div className="block__head">
+        <h2 className="block__title">Export</h2>
+      </div>
+      <div className="block__body block__body--row">
+        <button className="btn btn--primary" onClick={() => runExport(false)}>
           Export GLTF
         </button>
-
-        <button
-          style={{ margin: "0 auto" }}
-          className="waves-effect waves-light btn-large indigo accent-4 col m12 l6"
-          onClick={() => runExport(true)}
-        >
+        <button className="btn btn--primary" onClick={() => runExport(true)}>
           Export GLB
         </button>
       </div>
-    </div>
+    </section>
   );
 };
 

@@ -2,21 +2,33 @@ import UploadButton from "./UploadButton";
 
 const UploadSection = ({ onMainModelUpload, onAnimationUpload }) => {
   return (
-    <ul className="collection with-header ">
-      <li className="collection-header grey darken-3 white-text">
-        <h5>Upload File with Character </h5>
-        <p>(.fbx / .gltf /.glb)</p>
-        <UploadButton onUpload={onMainModelUpload} accept=".fbx,.gltf,.glb" />
-      </li>
-      <li className="collection-header grey darken-3 white-text">
-        <h5>Upload Animations (.fbx)</h5>
-        <UploadButton
-          onUpload={onAnimationUpload}
-          multiple={true}
-          accept=".fbx"
-        />
-      </li>
-    </ul>
+    <>
+      <section className="block">
+        <div className="block__head">
+          <h2 className="block__title">Upload File with Character</h2>
+          <p className="block__hint">.fbx / .gltf / .glb</p>
+        </div>
+        <div className="block__body">
+          <UploadButton
+            onUpload={onMainModelUpload}
+            accept=".fbx,.gltf,.glb"
+          />
+        </div>
+      </section>
+
+      <section className="block">
+        <div className="block__head">
+          <h2 className="block__title">Upload Animations (.fbx)</h2>
+        </div>
+        <div className="block__body">
+          <UploadButton
+            onUpload={onAnimationUpload}
+            multiple={true}
+            accept=".fbx"
+          />
+        </div>
+      </section>
+    </>
   );
 };
 

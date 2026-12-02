@@ -5,6 +5,9 @@ const initialState = {
   animations: [],
   mixer: null,
   loading: false,
+  progress: null,
+  error: null,
+  playingUuid: null,
 };
 
 const modelReducer = (state, action) => {
@@ -31,8 +34,14 @@ const modelReducer = (state, action) => {
           (animation) => animation.uuid !== action.payload
         ),
       };
-    case "toogle_loading":
-      return { ...state, loading: !state.loading };
+    case "set_loading":
+      return { ...state, loading: action.payload, progress: null };
+    case "set_progress":
+      return { ...state, progress: action.payload };
+    case "set_error":
+      return { ...state, error: action.payload, loading: false, progress: null };
+    case "set_playing":
+      return { ...state, playingUuid: action.payload };
     default:
       return state;
   }
@@ -62,8 +71,20 @@ const deleteAnimation = (dispatch) => (animationId) => {
   dispatch({ type: "delete_animation", payload: animationId });
 };
 
-const toggleLoading = (dispatch) => () => {
-  dispatch({ type: "toogle_loading" });
+const setLoading = (dispatch) => (loading) => {
+  dispatch({ type: "set_loading", payload: loading });
+};
+
+const setProgress = (dispatch) => (progress) => {
+  dispatch({ type: "set_progress", payload: progress });
+};
+
+const setError = (dispatch) => (message) => {
+  dispatch({ type: "set_error", payload: message });
+};
+
+const setPlaying = (dispatch) => (uuid) => {
+  dispatch({ type: "set_playing", payload: uuid });
 };
 
 export const { Provider, Context } = createDataContext(
@@ -75,7 +96,10 @@ export const { Provider, Context } = createDataContext(
     changeName,
     addMixer,
     deleteAnimation,
-    toggleLoading,
+    setLoading,
+    setProgress,
+    setError,
+    setPlaying,
   },
   initialState
 );

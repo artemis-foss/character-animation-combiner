@@ -3,39 +3,33 @@ import TwitterImage from "../assets/img/twitter.png";
 
 const Layout = ({ children }) => {
   return (
-    <div>
-      <nav className="black">
-        <div className="nav-wrapper ">
-          <div className="brand-logo center">
-            Character Animation Combiner
-          </div>
-          <ul className="right">
-            <li>
-              <a
-                rel="noopener noreferrer"
-                style={{ padding: 10 }}
-                href="https://github.com/nilooy/character-animation-combiner"
-                target="_blank"
-              >
-                <img src={GithubImage} alt="github logo" width="40" />
-              </a>
-            </li>
-            <li>
-              <a
-                rel="noopener noreferrer"
-                style={{ padding: 10 }}
-                href="https://twitter.com/nil_ooy"
-                target="_blank"
-              >
-                <img src={TwitterImage} alt="twitter logo" width="40" />
-              </a>
-            </li>
-          </ul>
-        </div>
-      </nav>
+    <>
+      <header className="topbar">
+        <h1 className="topbar__title">Character Animation Combiner</h1>
+        <nav className="topbar__links">
+          <a
+            className="topbar__link"
+            rel="noopener noreferrer"
+            href="https://github.com/nilooy/character-animation-combiner"
+            target="_blank"
+            aria-label="GitHub repository"
+          >
+            <img src={GithubImage} alt="" width="26" height="26" />
+          </a>
+          <a
+            className="topbar__link"
+            rel="noopener noreferrer"
+            href="https://twitter.com/nil_ooy"
+            target="_blank"
+            aria-label="Twitter profile"
+          >
+            <img src={TwitterImage} alt="" width="26" height="26" />
+          </a>
+        </nav>
+      </header>
 
       {children}
-    </div>
+    </>
   );
 };
 
