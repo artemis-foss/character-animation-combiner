@@ -1,0 +1,25 @@
+# pnpm settings live here; pnpm 12 only reads auth/registry/TLS settings
+# from .npmrc.
+packages: []
+
+# Dependencies are already hoisted correctly by Vite's resolver; keep the
+# strict layout so accidental phantom imports fail loudly.
+shamefullyHoist: false
+strictPeerDependencies: false
+
+# pnpm wrote this when resolving `globals`. Kept so installs stay reproducible.
+minimumReleaseAgeExclude:
+  - globals@17.15.0
+
+audit:
+  level: low
+  ignore:
+    # materialize-css has four unfixed advisories, all XSS in its JavaScript
+    # widgets (autocomplete, tooltip, i18n/date formatting). This project only
+    # imports materialize-css/dist/css/materialize.css; none of the affected
+    # JS components is loaded. Verified: the built bundle contains zero
+    # references to materialize's JS.
+    - GHSA-7jvx-f994-rfw2
+    - GHSA-7752-f4gf-94gc
+    - GHSA-98f7-p5rc-jx67
+    - GHSA-rg3q-jxmp-pvjj

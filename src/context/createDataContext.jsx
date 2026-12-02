@@ -1,4 +1,4 @@
-import React, { useReducer, createContext } from "react";
+import { useReducer, createContext } from "react";
 
 export default (reducer, actions, defaultValue) => {
   const Context = createContext();

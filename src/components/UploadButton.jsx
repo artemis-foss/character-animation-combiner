@@ -1,5 +1,3 @@
-import React from "react";
-
 const UploadButton = ({ onUpload, multiple, accept }) => {
   return (
     <div className="file-field input-field ">

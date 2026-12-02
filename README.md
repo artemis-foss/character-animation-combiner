@@ -4,19 +4,44 @@
 
 ## [LIVE HERE 💎](https://nilooy.github.io/character-animation-combiner)
 
+![Character Animation Combiner](public/preview.png)
+
+Load a 3D character, stack Mixamo/FBX animations onto it, rename or drop them,
+swap the texture, and export the result as glTF or GLB.
+
 ## Run Locally
 
 ```bash
-npm install
+pnpm install
 
-npm start
+pnpm dev
 ```
 
-### `npm start`
+The app runs at [http://localhost:5173](http://localhost:5173).
 
-Or
+## Scripts
 
-### `yarn start`
+| Command        | What it does                                        |
+| -------------- | --------------------------------------------------- |
+| `pnpm dev`     | Start the Vite dev server with hot reload           |
+| `pnpm build`   | Build the production bundle into `dist/`            |
+| `pnpm preview` | Serve the built bundle locally                      |
+| `pnpm lint`    | Run ESLint                                          |
+| `pnpm deploy`  | Build and publish `dist/` to GitHub Pages          |
 
-Runs the app in the development mode.<br />
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Deploying
+
+The build is served from `/character-animation-combiner/` to match GitHub
+Pages. To build for a host that serves from the domain root, override the base
+path:
+
+```bash
+BASE_PATH=/ pnpm build
+```
+
+## Stack
+
+- [React 19](https://react.dev)
+- [Vite 8](https://vite.dev)
+- [three.js](https://threejs.org)
+- [Materialize CSS](https://materializecss.com) (styles only)

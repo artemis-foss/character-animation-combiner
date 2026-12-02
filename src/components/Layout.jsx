@@ -1,4 +1,3 @@
-import React from "react";
 import GithubImage from "../assets/img/github.png";
 import TwitterImage from "../assets/img/twitter.png";
 

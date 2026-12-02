@@ -1,5 +1,3 @@
-import React from "react";
-
 const Info = () => {
   return (
     <div className="card center-align grey darken-3 white-text">

@@ -1,5 +1,3 @@
-import React from "react";
-
 const Preloader = ({ loading }) =>
   loading && (
     <div className="preloader-box">

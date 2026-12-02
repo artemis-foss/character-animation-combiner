@@ -1,6 +1,7 @@
-import { OrbitControls } from "three/examples/jsm/controls/OrbitControls";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
-export default (camera, viewer) => {
-  let controls = new OrbitControls(camera, viewer);
+export default (camera, domElement) => {
+  const controls = new OrbitControls(camera, domElement);
   controls.update();
+  return controls;
 };

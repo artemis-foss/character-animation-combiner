@@ -1,0 +1,44 @@
+# Normalize line endings in the repository; check out platform-native endings.
+# This makes core.autocrlf irrelevant instead of letting it rewrite files.
+* text=auto eol=lf
+
+# Explicit text types
+*.js      text eol=lf
+*.jsx     text eol=lf
+*.mjs     text eol=lf
+*.json    text eol=lf
+*.css     text eol=lf
+*.html    text eol=lf
+*.md      text eol=lf
+*.yml     text eol=lf
+*.yaml    text eol=lf
+*.svg     text eol=lf
+.gitignore     text eol=lf
+.gitattributes text eol=lf
+.npmrc         text eol=lf
+
+# Windows scripts keep CRLF so they run in cmd.exe
+*.cmd     text eol=crlf
+*.bat     text eol=crlf
+*.ps1     text eol=crlf
+
+# Binary assets: never touch, never diff
+*.glb     binary
+*.gltf    text eol=lf
+*.png     binary
+*.jpg     binary
+*.jpeg    binary
+*.gif     binary
+*.ico     binary
+*.webp    binary
+*.woff    binary
+*.woff2   binary
+*.ttf     binary
+*.eot     binary
+
+# Lockfile: generated, avoid noisy diffs in review but keep it
+pnpm-lock.yaml -diff linguist-generated
+
+# Keep PNG/GLB out of language stats
+public/default.glb linguist-vendored
+*.png              linguist-documentation
